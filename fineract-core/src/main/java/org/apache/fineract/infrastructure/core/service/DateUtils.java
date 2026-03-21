@@ -474,4 +474,22 @@ public final class DateUtils {
     public static LocalDate min(@NonNull LocalDate date1, @NonNull LocalDate date2) {
         return date1.isBefore(date2) ? date1 : date2;
     }
+
+    /**
+     * Creates a MonthDay from the given month and day, defensively clamping the day to the last valid day of the month.
+     * This avoids DateTimeException when bad data exists in the database.
+     */
+    public static java.time.MonthDay createMonthDay(int month, int day) {
+        int validDay = day;
+        if (month == 2 && validDay > 29) {
+            validDay = 29;
+        } else if ((month == 4 || month == 6 || month == 9 || month == 11) && validDay > 30) {
+            validDay = 30;
+        } else if (validDay > 31) {
+            validDay = 31;
+        } else if (validDay < 1) {
+            validDay = 1;
+        }
+        return java.time.MonthDay.of(month, validDay);
+    }
 }

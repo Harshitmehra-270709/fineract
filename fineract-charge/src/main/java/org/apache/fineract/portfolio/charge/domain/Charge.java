@@ -676,7 +676,7 @@ public class Charge extends AbstractPersistableCustom<Long> {
     public MonthDay getFeeOnMonthDay() {
         MonthDay feeOnMonthDay = null;
         if (this.feeOnDay != null && this.feeOnMonth != null) {
-            feeOnMonthDay = MonthDay.now(DateUtils.getDateTimeZoneOfTenant()).withMonth(this.feeOnMonth).withDayOfMonth(this.feeOnDay);
+            feeOnMonthDay = DateUtils.createMonthDay(this.feeOnMonth, this.feeOnDay);
         }
         return feeOnMonthDay;
     }

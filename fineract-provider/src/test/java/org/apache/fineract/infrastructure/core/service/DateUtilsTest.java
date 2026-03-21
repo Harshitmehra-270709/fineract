@@ -91,4 +91,26 @@ public class DateUtilsTest {
     public void getBusinesLocalDate() {
         assertTrue(DateUtils.isEqualBusinessDate(LocalDate.of(2022, 6, 12)));
     }
+
+    @Test
+    public void createMonthDayTest() {
+        // Valid scenarios
+        assertEquals(java.time.MonthDay.of(1, 15), DateUtils.createMonthDay(1, 15));
+        assertEquals(java.time.MonthDay.of(2, 28), DateUtils.createMonthDay(2, 28));
+        assertEquals(java.time.MonthDay.of(2, 29), DateUtils.createMonthDay(2, 29));
+        assertEquals(java.time.MonthDay.of(12, 31), DateUtils.createMonthDay(12, 31));
+
+        // Clamping scenarios
+        assertEquals(java.time.MonthDay.of(2, 29), DateUtils.createMonthDay(2, 30));
+        assertEquals(java.time.MonthDay.of(2, 29), DateUtils.createMonthDay(2, 31));
+        assertEquals(java.time.MonthDay.of(4, 30), DateUtils.createMonthDay(4, 31));
+        assertEquals(java.time.MonthDay.of(6, 30), DateUtils.createMonthDay(6, 31));
+        assertEquals(java.time.MonthDay.of(9, 30), DateUtils.createMonthDay(9, 31));
+        assertEquals(java.time.MonthDay.of(11, 30), DateUtils.createMonthDay(11, 31));
+        
+        // Out of bounds extreme scenarios
+        assertEquals(java.time.MonthDay.of(1, 31), DateUtils.createMonthDay(1, 50));
+        assertEquals(java.time.MonthDay.of(1, 1), DateUtils.createMonthDay(1, 0));
+        assertEquals(java.time.MonthDay.of(1, 1), DateUtils.createMonthDay(1, -5));
+    }
 }
